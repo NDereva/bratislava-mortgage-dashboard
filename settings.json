@@ -1,0 +1,863 @@
+{
+  "checked_on": "2026-11-26",
+  "sources": {
+    "mat_rule": [
+      "Sociálna poisťovňa · размер и период materské",
+      "https://www.socpoist.sk/socialne-poistenie/nemocenske-poistenie/materske/dalsie-informacie-materske"
+    ],
+    "mat_eligibility": [
+      "Sociálna poisťovňa · право на materské",
+      "https://socpoist.sk/kto-som/zamestnanec/poziadat-o-davku/ako-poziadat-o-materske"
+    ],
+    "dvz26": [
+      "Sociálna poisťovňa · лимиты DVZ",
+      "https://socpoist.sk/socialne-poistenie/nemocenske-poistenie/vseobecne-informacie-nemocenske-davky"
+    ],
+    "dvz27": [
+      "Sociálna poisťovňa · лимит DVZ 2027",
+      "https://www.socpoist.sk/news/zmena-2027-socialna-poistovna-bude-vyplacat-vyssie-maximalne-sumy-davok-nemocenske-materske"
+    ],
+    "parental": [
+      "MPSVR · rodičovský и ставки 2026",
+      "https://employment.gov.sk/sk/rodina-socialna-pomoc/podpora-rodinam-detmi/penazna-pomoc/rodicovsky-prispevok/"
+    ],
+    "parental27": [
+      "Slov-Lex · проект LP/2026/511 · ставки 2027 пока в модели как допущение",
+      "https://www.slov-lex.sk/elegislativa/legislativne-procesy/SK/LP/2026/511"
+    ],
+    "allowance": [
+      "MPSVR · prídavok na dieťa",
+      "https://employment.gov.sk/sk/rodina-socialna-pomoc/podpora-rodinam-detmi/penazna-pomoc/pridavok-dieta/"
+    ],
+    "birth_grant": [
+      "MPSVR · выплаты родителям",
+      "https://www.employment.gov.sk/sk/rodina-socialna-pomoc/sumy-prispevkov-pre-rodicov.html"
+    ],
+    "child_tax": [
+      "Finančná správa · бонус на ребёнка 2026",
+      "https://podpora.financnasprava.sk/215354-Da%C5%88ov%C3%BD-bonus-na-die%C5%A5a-v-roku-2026"
+    ],
+    "spouse_tax": [
+      "Finančná správa · вычет на супругу 2026",
+      "https://podpora.financnasprava.sk/614044-Nezdanite%C4%BEn%C3%A1-%C4%8Das%C5%A5-z%C3%A1kladu-dane-na-man%C5%BEelku-v-roku-2026"
+    ],
+    "unemployment": [
+      "Sociálna poisťovňa · пособие по безработице",
+      "https://www.socpoist.sk/socialne-poistenie/poistenie-v-nezamestnanosti/davka-v-nezamestnanosti/dalsie-informacie-davka-v"
+    ],
+    "relief": [
+      "Slov-Lex · закон 90/2016, § 13(16–17)",
+      "https://static.slov-lex.sk/pdf/SK/ZZ/2016/90/ZZ_2016_90_20261120.pdf"
+    ],
+    "nbs": [
+      "NBS · правила LTV с 2027",
+      "https://nbs.sk/aktuality/nbs-upravuje-pravidla-pri-hypotekach/"
+    ]
+  },
+  "groups": {
+    "family": {
+      "title": "Доходы и быт",
+      "fields": {
+        "my_gross": {
+          "label": "Моя зарплата брутто",
+          "value": 3200,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Стабильная зарплата до налогов и взносов. Используется для оценки нетто и пособия по безработице.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        },
+        "my_salary": {
+          "label": "Моя зарплата нетто (вручную)",
+          "value": null,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Оставьте пустым для автоматической оценки из брутто по правилам 2026 года. Ручная сумма из расчётного листка имеет приоритет; отдельно введённые пособия и бонус не включайте.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        },
+        "her_salary": {
+          "label": "Зарплата девушки нетто (вручную)",
+          "value": null,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Оставьте пустым для оценки из брутто по правилам 2026 года или введите сумму из расчётного листка. В отпуске зарплата пропорциональна рабочей части месяца.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        },
+        "groceries": {
+          "label": "Продукты и быт",
+          "value": 610,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Продукты, бытовые покупки и повседневные расходники.",
+          "source": "Демонстрационное значение"
+        },
+        "annual_medical": {
+          "label": "Медицина",
+          "value": 450,
+          "unit": "€ / год",
+          "kind": "number",
+          "description": "Списывается целиком в январе каждого года, на аренде и после покупки. Не входит в аварийный резерв.",
+          "source": "Демонстрационное значение"
+        },
+        "annual_vacation": {
+          "label": "Отпуск и поездки",
+          "value": 1800,
+          "unit": "€ / год",
+          "kind": "number",
+          "description": "Списывается целиком в августе каждого года, на аренде и после покупки. Не входит в аварийный резерв.",
+          "source": "Демонстрационное значение"
+        },
+        "transit": {
+          "label": "Общественный транспорт",
+          "value": 85,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Сохраняется при включении автомобиля. Измените, если часть поездок отпадёт.",
+          "source": "Демонстрационное значение"
+        },
+        "services": {
+          "label": "Связь и подписки",
+          "value": 70,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Ежемесячные траты на мобильную связь, интернет и подписки. Не включайте интернет, если он уже в аренде со счетами.",
+          "source": "Демонстрационное значение"
+        },
+        "leisure": {
+          "label": "Кафе, рестораны",
+          "value": 190,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Ежемесячные траты обоих взрослых на кафе, рестораны и доставку готовой еды.",
+          "source": "Демонстрационное значение"
+        },
+        "other_living": {
+          "label": "Хобби и другое",
+          "value": 135,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Ежемесячные траты на хобби и прочие покупки, не учтённые в других категориях. Медицина и отпуск задаются отдельно как ежегодные расходы.",
+          "source": "Демонстрационное значение"
+        },
+        "clothing": {
+          "label": "Одежда и обувь",
+          "value": 95,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Средние ежемесячные траты на одежду и обувь. Входят в бюджет после покупки и аварийный резерв. Не включайте эти суммы повторно в «Хобби и другое».",
+          "source": "Демонстрационное значение"
+        },
+        "other_debt": {
+          "label": "Прочие долги",
+          "value": 0,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Ежемесячный расход до окончания выплат, на аренде и после покупки. Не дублируйте автокредит.",
+          "source": "Демонстрационное значение"
+        },
+        "other_debt_months": {
+          "label": "Осталось платить, мес.",
+          "value": null,
+          "unit": "мес.",
+          "kind": "integer",
+          "optional": true,
+          "description": "Число платежей с первого месяца накоплений. Пустое поле — без даты окончания; 0 — долг уже погашен.",
+          "source": "Демонстрационное значение"
+        },
+        "car_running": {
+          "label": "Автомобиль",
+          "value": 310,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Топливо, обслуживание, парковка, страховка и автокредит при включённом авто.",
+          "source": "Демонстрационное значение"
+        },
+        "car_upfront": {
+          "label": "Разовая покупка авто",
+          "value": 7500,
+          "unit": "€",
+          "kind": "number",
+          "description": "Единовременный расход на дату сделки при включённом авто.",
+          "source": "Демонстрационное значение"
+        },
+        "pension": {
+          "label": "Третий пенсионный столп",
+          "value": 60,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Только добровольный взнос из чистой зарплаты.",
+          "source": "Демонстрационное значение"
+        },
+        "etf": {
+          "label": "Долгосрочные ETF",
+          "value": 140,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Добровольные покупки ETF уменьшают свободный поток.",
+          "source": "Демонстрационное значение"
+        },
+        "rent": {
+          "label": "Текущая аренда со счетами",
+          "value": 920,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Ежемесячный расход до покупки. Если аренды нет, укажите 0.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        }
+      }
+    },
+    "mortgage": {
+      "title": "Квартира и кредит",
+      "fields": {
+        "price": {
+          "label": "Цена квартиры",
+          "value": 280000,
+          "unit": "€",
+          "kind": "number",
+          "description": "Цена сделки. Можно выбрать сценарий жилья на обзоре или указать свою сумму.",
+          "source": "Демонстрационное значение",
+          "min": 1,
+          "max": 100000000
+        },
+        "down_pct": {
+          "label": "Первоначальный взнос",
+          "value": 20,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля цены, которую вы платите своими деньгами. 100% означает покупку без кредита.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 100
+        },
+        "rate_pct": {
+          "label": "Ставка на старте",
+          "value": 3.8,
+          "unit": "%",
+          "kind": "number",
+          "description": "Годовая номинальная ставка. Комиссии и страховка считаются отдельно.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 100
+        },
+        "refix_pct": {
+          "label": "Ставка после фиксации",
+          "value": 5.5,
+          "unit": "%",
+          "kind": "number",
+          "description": "При включённом стресс-тесте эта ставка действует до конца кредита после первой фиксации. Если фиксация равна нулю, ставка применяется с первого платежа.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 100
+        },
+        "refix_stress": {
+          "label": "Рост ставки после фиксации",
+          "value": false,
+          "kind": "bool",
+          "description": "Выключено: стартовая ставка сохраняется на весь срок. Включено: после фиксации применяется заданная стресс-ставка.",
+          "source": "Демонстрационное значение"
+        },
+        "term_years": {
+          "label": "Срок ипотеки",
+          "value": 30,
+          "unit": "лет",
+          "kind": "integer",
+          "description": "Полный срок погашения кредита.",
+          "source": "Демонстрационное значение",
+          "min": 1,
+          "max": 40
+        },
+        "fixed_months": {
+          "label": "Первая фиксация",
+          "value": 60,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Число ежемесячных платежей по первой ставке с начала ипотеки. Выберите 1, 3, 5 или 10 лет либо введите число месяцев вручную. Если срок фиксации не короче срока кредита, рефиксации не будет.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 480
+        },
+        "valuation": {
+          "label": "Оценка банка",
+          "value": null,
+          "unit": "€",
+          "kind": "number",
+          "description": "Для LTV берётся меньшая из цены и оценки. Пустое поле означает оценку по цене сделки.",
+          "source": "Демонстрационное значение",
+          "min": 1,
+          "optional": true
+        },
+        "ltv_limit": {
+          "label": "Порог LTV для сравнения",
+          "value": 80,
+          "unit": "%",
+          "kind": "number",
+          "description": "Справочный порог. Правила и исключения зависят от заёмщика и банка.",
+          "source": "nbs",
+          "min": 0,
+          "max": 100
+        },
+        "owner_cost": {
+          "label": "Расходы собственника",
+          "value": 300,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Коммунальные, управление домом, фонд ремонта, страховка и обслуживание.",
+          "source": "Демонстрационное значение"
+        },
+        "closing": {
+          "label": "Оформление сделки",
+          "value": 3000,
+          "unit": "€",
+          "kind": "number",
+          "description": "Оценка, юрист, кадастр, комиссии и переезд.",
+          "source": "Демонстрационное значение"
+        },
+        "furnishing": {
+          "label": "Мебель и стартовый ремонт",
+          "value": 10000,
+          "unit": "€",
+          "kind": "number",
+          "description": "Разовые траты при покупке.",
+          "source": "Демонстрационное значение"
+        },
+        "capital": {
+          "label": "Текущий ликвидный капитал",
+          "value": 24000,
+          "unit": "€",
+          "kind": "number",
+          "description": "Доступные накопления на начало прогноза, после налогов и комиссий. Если накоплений нет, введите 0.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        },
+        "savings_start": {
+          "label": "Первый месяц накопления",
+          "value": "2027-01",
+          "unit": "",
+          "kind": "month",
+          "description": "Первый месяц аренды и накопления в базовом прогнозе.",
+          "source": "Демонстрационное значение"
+        },
+        "first_month": {
+          "label": "Первый месяц после покупки",
+          "value": "2029-01",
+          "unit": "",
+          "kind": "month",
+          "description": "Месяц первого платежа в отдельном стресс-тесте. В базовом бюджете дата определяется по накоплениям.",
+          "source": "Демонстрационное значение"
+        },
+        "horizon": {
+          "label": "Горизонт бюджета",
+          "value": 96,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Число месяцев для прогноза накопления и отдельного бюджета после покупки. Ипотечные проценты считаются за полный срок.",
+          "source": "Демонстрационное значение",
+          "min": 1,
+          "max": 120
+        },
+        "emergency_months": {
+          "label": "Аварийный резерв",
+          "value": 6,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Число месяцев расходов после покупки: быт, стартовый платёж по ипотеке, содержание жилья и включённое авто. Оставшиеся платежи по прочим долгам учитываются только за месяцы, в которые они ещё действуют.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 60
+        }
+      }
+    },
+    "child": {
+      "title": "Ребёнок и отпуск",
+      "fields": {
+        "birth": {
+          "label": "Предполагаемый месяц рождения",
+          "value": "2029-09-01",
+          "unit": "",
+          "kind": "date",
+          "description": "Выберите год и месяц. Для расчёта дней отпуска модель использует первое число этого месяца.",
+          "source": "Демонстрационное значение"
+        },
+        "child_cost": {
+          "label": "Расходы на ребёнка",
+          "value": 330,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Ежемесячно с месяца рождения. Добавьте ясли, если они входят в ваш план.",
+          "source": "Демонстрационное значение"
+        },
+        "child_upfront": {
+          "label": "Разовые расходы на ребёнка",
+          "value": 1400,
+          "unit": "€",
+          "kind": "number",
+          "description": "Покупки в месяц рождения.",
+          "source": "Демонстрационное значение"
+        },
+        "lead_days": {
+          "label": "Начало отпуска до родов",
+          "value": 42,
+          "unit": "дн.",
+          "kind": "integer",
+          "description": "Число дней до предполагаемой даты рождения. Обычно шесть недель, самое раннее восемь.",
+          "source": "mat_eligibility",
+          "min": 0,
+          "max": 56
+        },
+        "maternity_weeks": {
+          "label": "Длительность materské",
+          "value": 34,
+          "unit": "нед.",
+          "kind": "integer",
+          "description": "Обычный период выплаты матери со дня начала materské. В отдельных случаях срок отличается.",
+          "source": "mat_rule",
+          "min": 1,
+          "max": 52
+        },
+        "return_months": {
+          "label": "Возврат девушки к работе",
+          "value": 36,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Месяцы от рождения до возврата к работе в сценарии декрета. При положительном materské возвращение отодвигается до конца выплаты.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 120
+        },
+        "maternity_eligible": {
+          "label": "Право на materské",
+          "value": true,
+          "unit": "",
+          "kind": "bool",
+          "description": "Допущение. Обычно нужно действующее страхование или защитный срок на момент возникновения права и 270 дней страхования за два года до родов.",
+          "source": "mat_eligibility"
+        },
+        "maternity_manual": {
+          "label": "Materské за 30 дней",
+          "value": null,
+          "unit": "€ / 30 дней",
+          "kind": "number",
+          "description": "Пример ручного ввода. Пустое поле включает расчёт по DVZ или брутто. Ноль задаёт отсутствие выплаты.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        },
+        "maternity_dvz": {
+          "label": "Известный страховой DVZ",
+          "value": null,
+          "unit": "€ / день",
+          "kind": "number",
+          "description": "Дневная база materské для расчёта. Ручная сумма за 30 дней имеет приоритет.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        },
+        "her_gross": {
+          "label": "Зарплата девушки брутто",
+          "value": 2700,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Стабильная зарплата до налогов и взносов. Используется для оценки нетто и, если нет ручной суммы или DVZ, для оценки materské.",
+          "source": "Демонстрационное значение",
+          "optional": true
+        },
+        "parental_eligible": {
+          "label": "Право на rodičovský",
+          "value": true,
+          "unit": "",
+          "kind": "bool",
+          "description": "Допущение о праве на пособие. В модели применяется до трёхлетия ребёнка. Может выплачиваться при работе, если соблюдены условия.",
+          "source": "parental"
+        },
+        "child_allowance": {
+          "label": "Prídavok na dieťa",
+          "value": 60,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Ежемесячное пособие. Укажите ноль, если закладываете сценарий без него.",
+          "source": "allowance"
+        },
+        "birth_grant": {
+          "label": "Пособие при рождении",
+          "value": 0,
+          "unit": "€",
+          "kind": "number",
+          "description": "Консервативный ввод. Актуальную сумму и право проверьте перед тем, как добавить её в бюджет.",
+          "source": "birth_grant"
+        },
+        "grant_delay": {
+          "label": "Сдвиг выплаты при рождении",
+          "value": 1,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Месяцев после месяца рождения для разового пособия. Ноль означает тот же месяц.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 120
+        },
+        "tax_bonus": {
+          "label": "Налоговый бонус на ребёнка",
+          "value": 0,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Введите подтверждённую сумму сверх нетто. В 2026 до €100 в месяц на ребёнка младше 15 лет, с условиями и ограничениями по доходу.",
+          "source": "child_tax"
+        },
+        "tax_recipient": {
+          "label": "Получатель детского бонуса",
+          "value": "me",
+          "unit": "",
+          "kind": "select",
+          "description": "Модель добавляет ручной бонус в месяцы, когда выбранный родитель получает зарплату.",
+          "source": "Демонстрационное значение",
+          "options": {
+            "me": "Я",
+            "her": "Девушка"
+          }
+        },
+        "tax_refund": {
+          "label": "Разовый возврат налога",
+          "value": 0,
+          "unit": "€",
+          "kind": "number",
+          "description": "Вводите подтверждённую сумму. Вычет на супругу требует брака и иных условий. Materské учитывается в её доходе для вычета, rodičovský исключается.",
+          "source": "spouse_tax"
+        },
+        "refund_month": {
+          "label": "Месяц возврата налога",
+          "value": 0,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Порядковый номер месяца от покупки. Ноль отключает учёт возврата.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 120
+        }
+      }
+    },
+    "stress": {
+      "title": "Потеря работы и послабление",
+      "fields": {
+        "my_loss": {
+          "label": "Моя временная потеря работы",
+          "value": false,
+          "unit": "",
+          "kind": "bool",
+          "description": "Включает окно без моей зарплаты. Пособие зависит от подтверждённого DVZ.",
+          "source": "Демонстрационное значение"
+        },
+        "her_loss": {
+          "label": "Её временная потеря работы",
+          "value": false,
+          "unit": "",
+          "kind": "bool",
+          "description": "Включает окно без её зарплаты. В режиме «Без работы» пособие моделируется в том же окне.",
+          "source": "Демонстрационное значение"
+        },
+        "my_loss_start": {
+          "label": "Моя безработица с месяца №",
+          "value": 32,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "В общем прогнозе отсчёт от начала накоплений, начиная с 1.",
+          "source": "Демонстрационное значение",
+          "min": 1,
+          "max": 240
+        },
+        "my_loss_length": {
+          "label": "Моя безработица, срок",
+          "value": 6,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "После указанного числа месяцев временное окно заканчивается.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 120
+        },
+        "my_loss_dvz": {
+          "label": "Моя база пособия DVZ",
+          "value": null,
+          "unit": "€ / день",
+          "kind": "number",
+          "description": "Пустое поле — оценка из моей зарплаты брутто с применением лимита DVZ. Введите подтверждённый DVZ для ручного расчёта или 0, чтобы исключить пособие.",
+          "source": "unemployment",
+          "optional": true
+        },
+        "her_loss_start": {
+          "label": "Её безработица с месяца №",
+          "value": 24,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Отсчёт от первого месяца ипотеки, начиная с 1.",
+          "source": "Демонстрационное значение",
+          "min": 1,
+          "max": 120
+        },
+        "her_loss_length": {
+          "label": "Её безработица, срок",
+          "value": 6,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "После указанного числа месяцев временное окно заканчивается.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 120
+        },
+        "her_loss_dvz": {
+          "label": "Её база пособия DVZ",
+          "value": 0,
+          "unit": "€ / день",
+          "kind": "number",
+          "description": "Подтверждённый дневной DVZ по безработице с учётом лимита. Ноль исключает пособие.",
+          "source": "unemployment"
+        },
+        "relief": {
+          "label": "Временный платёж",
+          "value": "standard",
+          "unit": "",
+          "kind": "select",
+          "description": "Сценарий соглашения с банком. При послаблении остаток может вырасти, а после периода аннуитет пересчитывается до прежней даты погашения.",
+          "source": "relief",
+          "options": {
+            "standard": "Стандартный",
+            "interest": "Только проценты",
+            "fraction": "Часть платежа"
+          }
+        },
+        "relief_start": {
+          "label": "Послабление с месяца №",
+          "value": 14,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Отсчёт от первого месяца ипотеки, начиная с 1.",
+          "source": "Демонстрационное значение",
+          "min": 1,
+          "max": 480
+        },
+        "relief_months": {
+          "label": "Период послабления",
+          "value": 12,
+          "unit": "мес.",
+          "kind": "integer",
+          "description": "Число месяцев, на которое в сценарии меняется платёж.",
+          "source": "Демонстрационное значение",
+          "min": 0,
+          "max": 36
+        },
+        "relief_pct": {
+          "label": "Доля обычного платежа",
+          "value": 50,
+          "unit": "%",
+          "kind": "number",
+          "description": "В режиме «Часть платежа» выплачивается эта доля от расчётного аннуитета. Недоплаченные проценты увеличивают остаток.",
+          "source": "Демонстрационное значение",
+          "min": 50,
+          "max": 100
+        }
+      }
+    },
+    "rules": {
+      "title": "Ставки выплат",
+      "fields": {
+        "maternity_rate": {
+          "label": "Materské · доля DVZ",
+          "value": 75,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля страховой дневной базы для автоматического расчёта.",
+          "source": "mat_rule",
+          "min": 0,
+          "max": 100
+        },
+        "dvz_2026": {
+          "label": "Лимит DVZ · 2026",
+          "value": 100.2083,
+          "unit": "€ / день",
+          "kind": "number",
+          "description": "Дневной максимум по году начала материнского пособия.",
+          "source": "dvz26",
+          "step": 0.0001
+        },
+        "dvz_2027": {
+          "label": "Лимит DVZ · 2027",
+          "value": 106.5206,
+          "unit": "€ / день",
+          "kind": "number",
+          "description": "Дневной максимум по году начала. Модель сохраняет его в следующих годах до обновления.",
+          "source": "dvz27",
+          "step": 0.0001
+        },
+        "parental_2026_base": {
+          "label": "Rodičovský 2026 · базовый",
+          "value": 364.8,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Для получателя, который ранее не получал materské на этого ребёнка.",
+          "source": "parental"
+        },
+        "parental_2026_higher": {
+          "label": "Rodičovský 2026 · повышенный",
+          "value": 500.1,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Для получателя, который ранее получал materské на этого ребёнка. После 2027 модель держит значения постоянными.",
+          "source": "parental"
+        },
+        "parental_2027_base": {
+          "label": "Rodičovský 2027 · базовый",
+          "value": 379,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Для получателя, который ранее не получал materské на этого ребёнка.",
+          "source": "parental27"
+        },
+        "parental_2027_higher": {
+          "label": "Rodičovský 2027 · повышенный",
+          "value": 519.6,
+          "unit": "€ / мес.",
+          "kind": "number",
+          "description": "Для получателя, который ранее получал materské на этого ребёнка. После 2027 модель держит значения постоянными.",
+          "source": "parental27"
+        },
+        "unemployment_rate_1": {
+          "label": "Безработица · месяц 1",
+          "value": 50,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля DVZ по месяцу пособия для регистрации с 2026 года.",
+          "source": "unemployment",
+          "min": 0,
+          "max": 100
+        },
+        "unemployment_rate_2": {
+          "label": "Безработица · месяц 2",
+          "value": 50,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля DVZ по месяцу пособия для регистрации с 2026 года.",
+          "source": "unemployment",
+          "min": 0,
+          "max": 100
+        },
+        "unemployment_rate_3": {
+          "label": "Безработица · месяц 3",
+          "value": 50,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля DVZ по месяцу пособия для регистрации с 2026 года.",
+          "source": "unemployment",
+          "min": 0,
+          "max": 100
+        },
+        "unemployment_rate_4": {
+          "label": "Безработица · месяц 4",
+          "value": 40,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля DVZ по месяцу пособия для регистрации с 2026 года.",
+          "source": "unemployment",
+          "min": 0,
+          "max": 100
+        },
+        "unemployment_rate_5": {
+          "label": "Безработица · месяц 5",
+          "value": 30,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля DVZ по месяцу пособия для регистрации с 2026 года.",
+          "source": "unemployment",
+          "min": 0,
+          "max": 100
+        },
+        "unemployment_rate_6": {
+          "label": "Безработица · месяц 6",
+          "value": 20,
+          "unit": "%",
+          "kind": "number",
+          "description": "Доля DVZ по месяцу пособия для регистрации с 2026 года.",
+          "source": "unemployment",
+          "min": 0,
+          "max": 100
+        }
+      }
+    },
+    "scenario": {
+      "title": "Сценарий",
+      "fields": {
+        "plan": {
+          "label": "План девушки",
+          "value": "leave",
+          "unit": "",
+          "kind": "select",
+          "description": "Работает весь горизонт, уходит в отпуск по датам или остаётся без зарплаты весь горизонт.",
+          "source": "Демонстрационное значение",
+          "options": {
+            "work": "Работает",
+            "leave": "Декрет",
+            "no_work": "Без работы"
+          }
+        },
+        "child": {
+          "label": "Рождение ребёнка",
+          "value": false,
+          "unit": "",
+          "kind": "bool",
+          "description": "Включает отпуск, выплаты и расходы на ребёнка по календарю общего бюджета, до и после покупки.",
+          "source": "Демонстрационное значение"
+        },
+        "car": {
+          "label": "Автомобиль",
+          "value": false,
+          "unit": "",
+          "kind": "bool",
+          "description": "Включает ежемесячную эксплуатацию и введённую разовую покупку.",
+          "source": "Демонстрационное значение"
+        },
+        "investing": {
+          "label": "Добровольные инвестиции",
+          "value": "pause",
+          "unit": "",
+          "kind": "select",
+          "description": "Вычитает взносы в третий столп и ETF всегда, только вне периодов стресса или никогда.",
+          "source": "Демонстрационное значение",
+          "options": {
+            "always": "Всегда",
+            "pause": "Пауза при стрессе",
+            "off": "Выключены"
+          }
+        }
+      }
+    }
+  },
+  "apartments": {
+    "3кк новостройка": {
+      "price": 380000,
+      "owner_cost": 260,
+      "closing": 3000,
+      "furnishing": 20000,
+      "car": false
+    },
+    "3кк вторичка": {
+      "price": 280000,
+      "owner_cost": 300,
+      "closing": 3000,
+      "furnishing": 10000,
+      "car": false
+    },
+    "3кк вторичка за городом": {
+      "price": 220000,
+      "owner_cost": 300,
+      "closing": 3000,
+      "furnishing": 10000,
+      "car": true
+    },
+    "Дом за городом": {
+      "price": 300000,
+      "owner_cost": 400,
+      "closing": 3000,
+      "furnishing": 20000,
+      "car": true
+    }
+  }
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Семейный бюджет и ипотека</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="backend.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="home-link" href="#overview"><span class="brand-mark" aria-hidden="true">⌂</span> Бюджет жилья</a>
+      <nav aria-label="Разделы">
+        <a href="#overview" data-page="overview" aria-current="page">Обзор</a>
+        <a href="#parameters" data-page="parameters">Параметры</a>
+        <a href="#sources" data-page="sources">Источники</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <section id="overview" class="page">
+      <div class="page-head">
+        <div>
+          <p class="location">Братислава</p>
+          <h1>Семейный бюджет<br class="title-break"> и ипотека</h1>
+        </div>
+        <a class="button" href="#parameters">Изменить параметры <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="property" id="property" role="status">Загрузка расчёта…</p>
+
+      <section class="scenario-bar" aria-labelledby="housing-scenarios-title">
+        <h2 class="control-label" id="housing-scenarios-title">Сценарии жилья</h2>
+        <div class="presets housing-presets" id="housing-presets"></div>
+      </section>
+
+      <section class="panel source-panel" id="savings-panel" aria-labelledby="savings-title" hidden>
+        <div class="panel-head">
+          <h2 id="savings-title">Сколько копить на покупку</h2>
+          <details class="savings-details" id="savings-details">
+            <summary class="info-mark" aria-label="Детали расчёта накоплений">i</summary>
+            <div class="panel savings-popover">
+              <ul class="budget-list" id="savings-breakdown"></ul>
+              <p>Аварийный резерв уже входит в цель. Это обязательные расходы после покупки за выбранное число месяцев, без добровольных инвестиций. Итог резерва считается до округления месячных сумм на экране.</p>
+              <p>Срок считается по планируемым накоплениям после расходов. Если включить рождение ребёнка, прогноз учитывает только изменения доходов и расходов из-за этого события.</p>
+            </div>
+          </details>
+        </div>
+        <p id="savings-status" role="status"></p>
+        <div class="overview-field" id="reserve-control"></div>
+      </section>
+
+      <section class="scenario-bar stress-bar" aria-label="Стресс-тесты">
+        <h2 class="control-label">Стресс-тесты</h2>
+        <div class="toggles" id="switches"></div>
+        <div class="overview-field" id="refix-control" hidden></div>
+      </section>
+      <div id="results" hidden>
+        <p class="scenario-note" id="forecast-note"></p>
+        <details id="assumptions" class="assumptions" hidden>
+          <summary>Допущения расчёта</summary>
+          <ul id="warnings"></ul>
+        </details>
+        <p class="notice" id="timeline-unavailable" hidden>Укажите текущие накопления в параметрах, чтобы построить график. Если их нет, введите 0.</p>
+
+        <div class="workspace" id="budget-workspace">
+          <section class="panel timeline-panel" aria-labelledby="timeline-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="timeline-title">Бюджет по месяцам</h2>
+                <p id="timeline-sub">Остаток после расходов и ипотеки</p>
+              </div>
+              <div class="chart-modes" aria-label="Вид графика">
+                <button type="button" data-chart="flow" aria-pressed="true">За месяц</button>
+                <button type="button" data-chart="cumulative" aria-pressed="false">Накоплено</button>
+              </div>
+            </div>
+            <div class="chart" id="chart"></div>
+            <input id="month-range" class="month-range" type="range" min="0" value="0" aria-label="Выбранный месяц">
+            <div class="event-slider" id="birth-control" hidden>
+              <label for="birth-range">Месяц рождения</label>
+              <output id="birth-month" for="birth-range"></output>
+              <input id="birth-range" class="month-range" type="range">
+            </div>
+            <div class="event-slider" id="loss-control" hidden>
+              <label for="loss-range">Месяц потери работы</label>
+              <output id="loss-month" for="loss-range"></output>
+              <input id="loss-range" class="month-range" type="range">
+              <label for="loss-duration">Поиск работы, мес.</label>
+              <input id="loss-duration" type="number" step="1" required>
+            </div>
+            <div class="timeline-footer">
+              <span class="flow-legend"><span class="dot dot-positive"></span> Профицит</span>
+              <span class="flow-legend"><span class="dot dot-negative"></span> Дефицит</span>
+              <span id="birth-legend" hidden><span class="dot dot-birth"></span> Рождение ребёнка</span>
+              <span id="loss-legend" hidden><span class="dot dot-loss"></span> Потеря работы</span>
+              <span id="purchase-legend" hidden><span class="legend-dash"></span> Месяц покупки</span>
+              <span class="refix-note" id="refix-note" hidden></span>
+              <button type="button" class="text-button" id="jump-purchase" hidden>К месяцу покупки ↗</button>
+            </div>
+          </section>
+
+          <section class="panel month-panel" aria-labelledby="month-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="month-title">Разбор месяца</h2>
+                <p id="month-phase"></p>
+              </div>
+              <div class="month-arrows">
+                <button type="button" id="prev-month" aria-label="Предыдущий месяц">‹</button>
+                <button type="button" id="next-month" aria-label="Следующий месяц">›</button>
+              </div>
+            </div>
+            <div id="month-budget"></div>
+          </section>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="parameters" class="page" hidden>
+      <div class="page-head slim">
+        <div>
+          <h1>Параметры</h1>
+          <p>Дашборд открывается с демонстрационными значениями. Чтобы сохранить свои настройки, скачайте их и импортируйте при следующем запуске.</p>
+        </div>
+      </div>
+      <div class="parameter-actions">
+        <button type="button" class="button primary" id="download">Скачать настройки</button>
+        <button type="button" class="button" id="import-settings">Импортировать настройки</button>
+        <input type="file" id="settings-file" accept=".json,application/json" hidden>
+        <button type="button" class="button" id="reset">Вернуть значения по умолчанию</button>
+        <a href="#overview" class="text-button">К обзору ↗</a>
+      </div>
+      <p class="scenario-note" id="import-status" role="status" hidden></p>
+      <div id="parameters-content"></div>
+    </section>
+
+    <section id="sources" class="page" hidden>
+      <div class="page-head slim">
+        <div>
+          <h1>Источники</h1>
+          <p id="checked-date"></p>
+        </div>
+      </div>
+      <div id="sources-content"></div>
+    </section>
+  </main>
+  <dialog id="info-dialog" aria-labelledby="info-title">
+    <form method="dialog">
+      <button type="submit" class="close" aria-label="Закрыть">×</button>
+    </form>
+    <h2 id="info-title"></h2>
+    <div id="info-content"></div>
+  </dialog>
+</body>
+</html>
